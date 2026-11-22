@@ -46,28 +46,24 @@ async function deleteTodo(id) {
 
 async function increasePriority(id) {
   try {
-    let allTodos = await Todos.find();
-    let indx = allTodos.findIndex((item) => item._id == id);
-
-    console.log("index", indx);
-    let prevTodo = allTodos[indx - 1];
-    let currentTodo = allTodos[indx];
-    if (indx <= 0) return;
-    if (indx > allTodos.length - 1) return;
-    [allTodos[indx - 1], allTodos[indx]] = [allTodos[indx], allTodos[indx - 1]];
-
-    allTodos.map(async (item, indx) => {
-      
+    let allTodos = await Todos.find().sort({
+      priority: 1,
     });
 
-    console.log(allTodos);
+    let indx = allTodos.findIndex((item) => item._id == id);
+    if (indx <= 0) return;
+    if (indx > allTodos.length - 1) return;
 
-    // let temp = prevTodo.priority;
-    // prevTodo.priority = currentTodo.priority;
-    // currentTodo.priority = temp;
+    let prevTodo = allTodos[indx - 1];
+    let currentTodo = allTodos[indx];
+    
 
-    // await prevTodo.save();
-    // await currentTodo.save();
+    let temp = prevTodo.priority;
+    prevTodo.priority = currentTodo.priority;
+    currentTodo.priority = temp;
+
+    await prevTodo.save();
+    await currentTodo.save();
   } catch (error) {
     throw error;
   }
@@ -75,6 +71,26 @@ async function increasePriority(id) {
 
 async function decreasePriority(id) {
   try {
+    let allTodos = await Todos.find().sort({
+      priority: 1,
+    });
+
+    let indx = allTodos.findIndex((item) => item._id == id);
+    if (indx < 0) return;
+    if (indx >= allTodos.length - 1) return;
+
+    let nextTodo = allTodos[indx + 1];
+    let currentTodo = allTodos[indx];
+    
+
+    let temp = nextTodo.priority;
+    nextTodo.priority = currentTodo.priority;
+    currentTodo.priority = temp;
+
+    await Promise.all([
+      await nextTodo.save(),
+      await currentTodo.save()
+    ])
   } catch (error) {
     throw error;
   }

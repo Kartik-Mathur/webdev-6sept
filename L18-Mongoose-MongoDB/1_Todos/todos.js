@@ -20,7 +20,7 @@ async function addTodo(newTodo) {
     // 3. Update your todos.json
     await fs.writeFile(filePath, JSON.stringify(todos));
   } catch (error) {
-    throw new Error(error);
+    throw error;
   }
 }
 
@@ -36,7 +36,7 @@ async function updateTodo(id, newName) {
     allTodos[indx].name = newName;
     await fs.writeFile(filePath, JSON.stringify(allTodos));
   } catch (error) {
-    throw new Error(error);
+    throw error;
   }
 }
 
@@ -51,7 +51,7 @@ async function deleteTodo(id) {
     // 3. Write the new Todos
     await fs.writeFile(filePath, JSON.stringify(allTodos));
   } catch (error) {
-    throw new Error(error);
+    throw error;
   }
 }
 
@@ -69,7 +69,7 @@ async function increasePriority(id) {
     // 3. Write the new Todos
     await fs.writeFile(filePath, JSON.stringify(allTodos));
   } catch (error) {
-    throw new Error(error);
+    throw error;
   }
 }
 
@@ -87,7 +87,7 @@ async function decreasePriority(id) {
     // 3. Write the new Todos
     await fs.writeFile(filePath, JSON.stringify(allTodos));
   } catch (error) {
-    throw new Error(error);
+    throw error;
   }
 }
 
@@ -98,7 +98,7 @@ async function getTodos() {
     console.log("All Todos", allTodos)
     return allTodos;
   } catch (error) {
-    throw new Error(error);
+    throw error;
   }
 }
 

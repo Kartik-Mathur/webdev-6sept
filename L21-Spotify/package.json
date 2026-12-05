@@ -1,0 +1,21 @@
+{
+  "name": "l21-spotify",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cloudinary": "^2.11.0",
+    "crypto": "^1.0.1",
+    "express": "^5.3.0",
+    "hbs": "^4.4.0",
+    "mongoose": "^9.13.2",
+    "multer": "^2.5.0"
+  }
+}

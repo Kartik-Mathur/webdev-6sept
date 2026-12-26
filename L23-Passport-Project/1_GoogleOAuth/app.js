@@ -2,12 +2,11 @@ const dotenv = require("dotenv");
 const path = require("path");
 const express = require("express");
 const app = express();
-const PORT = 5555;
+const PORT = 4444;
 const passport = require("passport");
 const User = require("./models/User.model");
 const { default: mongoose } = require("mongoose");
 dotenv.config();
-
 app.use(
   require("express-session")({
     secret: process.env.SESSION_SECRET_KEY,
@@ -15,6 +14,7 @@ app.use(
     saveUninitialized: true,
   }),
 );
+
 let GoogleStrategy = require("passport-google-oauth20").Strategy;
 
 passport.serializeUser(function (user, done) {
@@ -22,14 +22,9 @@ passport.serializeUser(function (user, done) {
 });
 
 passport.deserializeUser(function (id, done) {
-  try {
-    let existingUser = User.find({
-      _id: id,
-    });
-    done(false, existingUser);
-  } catch (error) {
-    done(error);
-  }
+  User.findOne({ _id: id }, function (err, user) {
+    done(err, user);
+  });
 });
 
 passport.use(
@@ -37,13 +32,17 @@ passport.use(
     {
       clientID: process.env.GOOGLE_CLIENT_ID,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-      callbackURL: "http://localhost:5555/auth/google/callback",
+      callbackURL: "http://localhost:4444/auth/google/callback",
     },
     function (accessToken, refreshToken, profile, cb) {
-        console.log(
-          "Access Token",
-          accessToken
-        );
+      //   console.log(
+      //     "Access Token",
+      //     accessToken,
+      //     "Refresh Token",
+      //     refreshToken,
+      //     "Profile",
+      //     profile,
+      //   );
 
       try {
         let existingUser = User.findOne({

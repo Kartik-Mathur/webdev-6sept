@@ -25,8 +25,8 @@ app.get("/app", (req, res) => {
 app.get("/login", (req, res) => {
   if (req.session.name) return res.redirect("/app");
   const { name } = req.query;
-  
-  if(!name) return res.redirect('/');
+
+  if (!name) return res.redirect("/");
 
   req.session.name = name;
   res.redirect("/app");
@@ -37,10 +37,10 @@ app.get("/", (req, res) => {
   res.render("index");
 });
 
-app.get('/logout',(req,res)=>{
-    req.session.destroy();
-    res.redirect('/');
-})
+app.get("/logout", (req, res) => {
+  req.session.destroy();
+  res.redirect("/");
+});
 
 app.listen(PORT, () => {
   console.log(`http://localhost:` + PORT);

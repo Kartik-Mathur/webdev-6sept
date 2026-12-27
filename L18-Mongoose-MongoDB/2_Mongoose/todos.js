@@ -91,6 +91,7 @@ async function decreasePriority(id) {
       await nextTodo.save(),
       await currentTodo.save()
     ])
+    
   } catch (error) {
     throw error;
   }

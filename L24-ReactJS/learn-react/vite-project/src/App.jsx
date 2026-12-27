@@ -1,45 +1,68 @@
-import React, { useState } from 'react'
+import React, { useRef, useState } from "react";
 
-function Counter(){
-  console.log("Running Counter Function")
-  let count = 0;
+const initialTodos = [
+  { name: "Cricket", description: "Love Cricket" },
+  { name: "Dance", description: "Love Dance" },
+  { name: "Sing", description: "Love Sing" },
+];
 
-  function clickHandler(){
-    count++; // Changing this variable doesn't update DOM
-    console.log(count);
-  }
-
-  return <div>
-    {count}
-    <button onClick={clickHandler}>Update</button>
-  </div>
+function PrintTodos({ todos }) {
+  console.log("Running Print Todos");
+  return (
+    <ul>
+      {todos.map((t, indx) => (
+        <li key={indx}>
+          {t.name} - {t.description}
+        </li>
+      ))}
+    </ul>
+  );
 }
 
-function NewCounter(){
-  console.log("Running NewCounter Function")
-  // Jiske change hone se DOM change ho we call them state variables
-  // count is immutable, that means it can only be updated via setCount
-  // We cannot do this count++ or count = count+1
-  // useState is called as HOOK
-  const [count, setCount] = useState(0);
+function TodoApp() {
+  console.log("Running Todo App");
+  const [todos, setTodos] = useState(initialTodos);
+  const nameRef = useRef();
+  const descriptionRef = useRef();
 
-  function clickHandler(){
-    setCount(count+1);
+  function addTodoHandler() {
+    let nameValue = nameRef.current.value;
+    let descriptionValue = descriptionRef.current.value;
+
+    let newTodos = [...todos]; // Todos se copy banali
+    // copy change karne se original todos wont change
+    newTodos.push({
+      name: nameValue,
+      description: descriptionValue,
+    });
+
+    setTodos(newTodos);
   }
 
-  return <div>
-    {count}
-    <button onClick={clickHandler}>Update</button>
-  </div>
+  return (
+    <div>
+      <input ref={nameRef} type="text" placeholder="Enter Todo Name" />
+      <input
+        ref={descriptionRef}
+        type="text"
+        placeholder="Enter Todo Description"
+      />
+
+      <button onClick={addTodoHandler}>Add Todo</button>
+
+      <PrintTodos todos={todos} />
+    </div>
+  );
 }
 
 const App = () => {
+  console.log("running app")
   return (
     <div>
-      {/* <Counter /> */}
-      <NewCounter/>
+      <span id="span">I am a span</span>
+      <TodoApp />
     </div>
-  )
-}
+  );
+};
 
-export default App
+export default App;
